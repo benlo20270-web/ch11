@@ -5,8 +5,8 @@ public class Fraction {
 
     // constructors
     public Fraction() { // default constructor (no parameter)
-        setNum((int) Math.random() * 10 + 1);
-        setDenom((int) Math.random() * 10 + 2);
+        setNum((int) (Math.random() * 9) + 1 );
+        setDenom((int) (Math.random() * 9) + 1);
     }
 
     public Fraction(int n, int d) { // parameterized constructor
@@ -50,8 +50,11 @@ public class Fraction {
 
     public void reduce() {
         int GCM = 0;
-        int a = getNum();
-        int b = getDenom();
+        int a = Math.abs(getNum());
+        int b = Math.abs(getDenom());
+        if (a==0) {
+			GCM = 1;
+		}	else
         while (a != b) {
             if (a < b) {
                 b = b - a;
